@@ -362,6 +362,12 @@ Additional related threads kept out of the main method lists: **STARE: Surprisal
 
     [[Paper]](https://arxiv.org/abs/2601.05688) -- Sub-step granularity PRM for domain-specific (visual) reasoning.
 
+16. **Interleaved Reasoning for Large Language Models via Reinforcement Learning** (2025) `Intermediate Reward` `Step`
+
+    *Roy Xie, David Qiu, Deepak Gopinath, Dong Lin, Yanchao Sun, Chong Wang, Saloni Potdar, Bhuwan Dhingra*
+
+    [[Paper]](https://arxiv.org/abs/2505.19640) -- Pure-RL training (PPO, GRPO, REINFORCE++) assigning rule-based rewards to intermediate answers across interleaved thinking and answering turns without external tools or length penalties.
+
 ---
 
 ## Credit Assignment in Agentic RL
