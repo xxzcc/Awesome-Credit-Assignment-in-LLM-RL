@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_version": "2026.11",
-  "entry_count": 77,
+  "entry_count": 78,
   "notes": "Publication and code fields report catalog metadata, not a quality ranking. Empty code URLs mean that code availability has not yet been checked.",
   "papers": [
     {
@@ -1466,6 +1466,25 @@
       "venue": "EMNLP",
       "publication_status": "venue_listed",
       "description": "Aligns parallel search trajectories by decision step and estimates critic-free step advantages from peer returns; a separate diversity-aware reward encourages finding rare correct answers."
+    },
+    {
+      "id": "2505.19640",
+      "title": "Interleaved Reasoning for Large Language Models via Reinforcement Learning",
+      "year": 2025,
+      "collection": "recent_addition",
+      "update_batch": "2026.11",
+      "scope": "Near-Core",
+      "setting": "Reasoning RL",
+      "category": "Near-Core / CA-Adjacent Optimization",
+      "granularity": "Step",
+      "methodology": "Rule-based intermediate-answer rewards (PPO / GRPO / REINFORCE++)",
+      "paper_url": "https://arxiv.org/abs/2505.19640",
+      "source": "arXiv",
+      "code_url": "",
+      "code_status": "none_announced",
+      "venue": "NeurIPS 2025 MTI-LLM",
+      "publication_status": "venue_listed",
+      "description": "Uses pure-RL training (PPO, GRPO, REINFORCE++) with rule-based verifiable rewards on intermediate answers across interleaved thinking and answering turns without external tools or length penalties."
     }
   ]
 }
