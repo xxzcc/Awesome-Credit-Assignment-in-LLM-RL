@@ -6,7 +6,7 @@
 
 Long-horizon LLM reasoning and agents often learn from sparse outcome rewards. **Which token, step, turn, action, or agent deserves the credit?**
 
-**47-method survey taxonomy** | **30 newer entries** | **16 benchmarks** | **Regularly updated**
+**47-method survey taxonomy** | **31 newer entries** | **16 benchmarks** | **Regularly updated**
 
 [Start Here: 3-Minute Guide](START_HERE.md) | [Method Decision Guide](method_decision_tree.md) | [Machine-Readable Catalog](data/README.md) | [2026.11 Update](#202611-additions)
 
@@ -20,7 +20,7 @@ This repository accompanies our survey paper:
 >
 > [[Paper]](https://arxiv.org/abs/2604.09459)
 
-The original survey snapshot covers **47 credit-assignment methods** (41 core, 6 adjacent enablers) published between 2024 and early 2026. The living catalog adds **30 newer entries and related resources** beyond that snapshot.
+The original survey snapshot covers **47 credit-assignment methods** (41 core, 6 adjacent enablers) published between 2024 and early 2026. The living catalog adds **31 newer entries and related resources** beyond that snapshot.
 
 ---
 
@@ -93,6 +93,12 @@ Recent additions are newly added to this repository, not necessarily newly publi
 | Paper | Year | Type | Granularity | Why it is relevant |
 |-------|------|------|-------------|--------------------|
 | **SPADER: Step-wise Peer Advantage with Diversity-Aware Exploration Rewards for Multi-Answer Question Answering** [[Paper]](https://aclanthology.org/2026.emnlp-main.894/) | 2026 | Core | Step | Aligns parallel search trajectories by decision step and estimates critic-free step advantages from peer returns; a separate diversity-aware reward encourages finding rare correct answers. |
+
+#### Near-Core / CA-Adjacent Optimization
+
+| Paper | Year | Type | Granularity | Why it is relevant |
+|-------|------|------|-------------|--------------------|
+| **Interleaved Reasoning for Large Language Models via Reinforcement Learning** [[Paper]](https://arxiv.org/abs/2505.19640) | 2025 | Near-Core | Step | Uses pure-RL training (PPO, GRPO, REINFORCE++) with rule-based verifiable rewards on intermediate answers across interleaved thinking and answering turns without external tools or length penalties. |
 
 ### 2026.09 Additions
 
@@ -369,6 +375,12 @@ Additional related threads kept out of the main method lists: **STARE: Surprisal
     *Muye Huang, Lingling Zhang, Yifei Li, Yaqiang Wu, Jun Liu*
 
     [[Paper]](https://arxiv.org/abs/2601.05688) -- Sub-step granularity PRM for domain-specific (visual) reasoning.
+
+16. **Interleaved Reasoning for Large Language Models via Reinforcement Learning** (2025) `Intermediate Reward` `Step`
+
+    *Roy Xie, David Qiu, Deepak Gopinath, Dong Lin, Yanchao Sun, Chong Wang, Saloni Potdar, Bhuwan Dhingra*
+
+    [[Paper]](https://arxiv.org/abs/2505.19640) -- Pure-RL training (PPO, GRPO, REINFORCE++) assigning rule-based rewards to intermediate answers across interleaved thinking and answering turns without external tools or length penalties.
 
 ---
 
