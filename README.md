@@ -6,9 +6,9 @@
 
 Long-horizon LLM reasoning and agents often learn from sparse outcome rewards. **Which token, step, turn, action, or agent deserves the credit?**
 
-**47-method survey taxonomy** | **31 newer entries** | **16 benchmarks** | **Regularly updated**
+**47-method survey taxonomy** | **57 newer entries** | **16 benchmarks** | **Regularly updated**
 
-[Start Here: 3-Minute Guide](START_HERE.md) | [Method Decision Guide](method_decision_tree.md) | [Machine-Readable Catalog](data/README.md) | [2026.11 Update](#202611-additions)
+[Start Here: 3-Minute Guide](START_HERE.md) | [Method Decision Guide](method_decision_tree.md) | [Machine-Readable Catalog](data/README.md) | [2026.12 Update](#202612-refresh)
 
 A curated research map of **credit assignment in reinforcement learning for large language models**, organized by granularity and methodology across reasoning, agentic, and multi-agent settings.
 
@@ -20,7 +20,7 @@ This repository accompanies our survey paper:
 >
 > [[Paper]](https://arxiv.org/abs/2604.09459)
 
-The original survey snapshot covers **47 credit-assignment methods** (41 core, 6 adjacent enablers) published between 2024 and early 2026. The living catalog adds **31 newer entries and related resources** beyond that snapshot.
+The original survey snapshot covers **47 credit-assignment methods** (41 core, 6 adjacent enablers) published between 2024 and early 2026. The living catalog adds **57 newer entries and related resources** beyond that snapshot.
 
 ---
 
@@ -75,7 +75,9 @@ Recent agentic-RL papers increasingly move beyond generic trajectory-level rewar
 
 ## Updates
 
-- **[2026.08] Latest:** Backfilled $\Delta$Belief-RL as a core turn-level method for intrinsic belief-change credit assignment.
+- **[2026.12] Latest:** Added 28 curated entries across Q4 2026 (including PR #5 SPADER and PR #6 Interleaved Reasoning) covering graph-based step credit, axiomatic critic alignment, multi-reward token routing, responsibility-aware tool credit, multi-agent OPSD, and critic vs. critic-free empirical studies.
+- **[2026.09]** Added DRACO as a core Agentic RL method for rubric-attributed step-level credit assignment.
+- **[2026.08]** Backfilled $\Delta$Belief-RL as a core turn-level method for intrinsic belief-change credit assignment.
 - **[2026.07]** Added the grouped paper refresh, method decision guide, machine-readable catalog, release notes, and contribution workflow.
 - **[2026.05]** Added recent agentic, coding-agent, uncertainty-control, multi-agent orchestration, and adjacent credit-assignment papers.
 - **[2026.04]** First version of the survey released on arXiv. Repository created.
@@ -86,19 +88,50 @@ Recent agentic-RL papers increasingly move beyond generic trajectory-level rewar
 
 Recent additions are newly added to this repository, not necessarily newly published papers. We mark papers as **core** when the method directly changes how sparse outcome signal is assigned to tokens, turns, actions, or agents. Some core papers are backfilled; non-core entries are listed as **near-core**, **related signals**, or **evaluation** resources.
 
-### 2026.11 Additions
+### 2026.12 Refresh
 
 #### Core Methods
 
 | Paper | Year | Type | Granularity | Why it is relevant |
 |-------|------|------|-------------|--------------------|
 | **SPADER: Step-wise Peer Advantage with Diversity-Aware Exploration Rewards for Multi-Answer Question Answering** [[Paper]](https://aclanthology.org/2026.emnlp-main.894/) | 2026 | Core | Step | Aligns parallel search trajectories by decision step and estimates critic-free step advantages from peer returns; a separate diversity-aware reward encourages finding rare correct answers. |
+| **PACT: From Credit Assignment to Critic Alignment** [[Paper]](https://arxiv.org/abs/2609.26355) | 2026 | Core | Token | Uniquely characterizes token-level credit via Completeness, Prefix Consistency, and Neutrality, connects OPD and RLOO to expected token credit, and introduces Actor-then-Critic importance-sampled critic alignment (PACT). |
+| **Back to the Definition: Estimating Step-Level Advantages via Trajectory Graphs for Agentic Reinforcement Learning (GRAFT)** [[Paper]](https://arxiv.org/abs/2609.28963) | 2026 | Core | Step | Grafts rollout trajectories into a shared trajectory graph (GRAFT), recovers state values via Bellman iteration, and computes edge-level step advantages with Graph GAE without per-state resampling. |
+| **GraphHCA: Closed-Form Hindsight Credit Assignment for Long-Horizon LLM Agents** [[Paper]](https://arxiv.org/abs/2609.35084) | 2026 | Core | Step | Realizes hindsight credit assignment without an auxiliary hindsight model by reducing the hindsight probability ratio to log-success-potential increments solved via discounted recursion on the pooled transition graph. |
+| **Cross-Rollout Bellman Closure for Long-Horizon Agentic Reinforcement Learning (CRBC)** [[Paper]](https://arxiv.org/abs/2609.35082) | 2026 | Core | Step | Merges a rollout group into a finite empirical process with absorbing outcome boundaries and solves its behavior-policy Bellman fixed point in one linear solve to propagate step-level credit across shared anchor states. |
+| **Credit Where It Matters: Dependency-Aware Policy Optimization for Terminal Agents (DepGPO)** [[Paper]](https://arxiv.org/abs/2610.03634) | 2026 | Core | Step | Builds a command read-write dependency graph from terminal execution traces (DepGPO), traces backward from verifier-inspected resources, and redistributes trajectory advantages to causally relevant writes and supporting reads. |
+| **LLM Value Functions for Credit Assignment in Agentic RL (LVRL)** [[Paper]](https://arxiv.org/abs/2610.15840) | 2026 | Core | Step | Estimates policy-aware state values in-context with a frozen LLM calibrated against known initial and terminal values (LVRL), deriving step-level credit from value differences and extending it to value-guided distillation (LVOPD). |
+| **Of Errors and Echoes: Responsibility-Aware Credit Assignment for Tool-Use Agents (ECHO)** [[Paper]](https://arxiv.org/abs/2610.16027) | 2026 | Core | Action | Separates error responsibility from credit allocation (ECHO) by distinguishing newly introduced errors, inherited consequences, and recoveries, counting shared downstream penalties once and bounding self-repair rewards. |
+| **TPPO: Tracking-Value PPO For Language Model Reasoning** [[Paper]](https://arxiv.org/abs/2610.16794) | 2026 | Core | Token | Decomposes successive prefix values into additive Bayesian log-odds updates and trains a cumulative value critic from terminal outcomes so token-level value evolution and advantages remain trackable. |
+| **ProAS: A Progress-Aware Advantage Shaping Framework for Multi-Turn Agentic Reinforcement Learning** [[Paper]](https://arxiv.org/abs/2610.18683) | 2026 | Core | Turn | Uses a dynamically evolving Agentic Reference Graph to mask structurally unreasonable incentives in preferred trajectories and asymmetrically redistribute penalties in failed multi-turn rollouts without a learned critic. |
+| **Each Reward to Its Relevant Tokens: Reward-Specific Token-Level Credit Assignment for Multi-Reward RL (MRTPO)** [[Paper]](https://arxiv.org/abs/2610.21439) | 2026 | Core | Token | Replays each response with and without a reward's verifier information (MRTPO) and uses per-token Jensen-Shannon distance between next-token distributions to route each reward's advantage only to its relevant tokens. |
+| **Self-Credit: Credit Assignment for Long-Horizon Agentic RL via Intra-group Rescaling** [[Paper]](https://arxiv.org/abs/2610.28388) | 2026 | Core | Turn | Has the policy cite earlier evidence-bearing turns during rollouts, refines those self-generated credits by comparing cited actions across successful and failed rollouts in the same prompt group, and reweights turn advantages. |
+| **Hindsight Credit Assignment over Trees for Agentic RL (TriGRPO)** [[Paper]](https://arxiv.org/abs/2611.02706) | 2026 | Core | Step | Builds rollout trees via hindsight-guided sibling branching at matched decision states (TriGRPO) and combines root-group, parent-sibling node-group, and cross-task group advantages for long-horizon agents. |
+| **When Credit Turns Against Tools: Transition-Aware Credit Assignment in Agentic Reinforcement Learning (TACA)** [[Paper]](https://arxiv.org/abs/2611.11330) | 2026 | Core | Token/Turn | Diagnoses tool-use suppression under outcome-level RLVR and introduces TACA, combining nonnegative tool-token Advantage Projection, tool-vs-direct Decision Contrast, and supervised replay to preserve tool credit. |
+| **AgentOPSD: Turn-Level Credit Assignment via Recursive Belief Revision** [[Paper]](https://arxiv.org/abs/2611.12587) | 2026 | Core | Turn | Aggregates token-level log-probability gaps between a skill-conditioned self-teacher and student within each turn and applies recursive Bayesian log-odds updates to reallocate outcome advantages across turns with sign-preserving bounded multipliers. |
+| **Turning Multi-Agent Communication into Token-Level Credit with On Policy Self Distillation (OPSD4MAS)** [[Paper]](https://arxiv.org/abs/2611.16206) | 2026 | Core | Token/Agent | Converts downstream multi-agent communication facts into per-agent token-level credit via On-Policy Self Distillation (OPSD4MAS) with coarse relation filtering and fine-grained leave-one-out influence filtering alongside GRPO. |
+| **AnchorCredit: Output-Anchored Credit Assignment for Structured Generation with Multiple Verifiable Rewards** [[Paper]](https://arxiv.org/abs/2611.30881) | 2026 | Core | Sentence/Component | Uses policy-model attention from structured output anchors to preceding reasoning sentences to estimate sentence-component associations and route component-specific advantages without extra discriminators. |
+| **SPRM: From Cooperative Games to Marginal-Contribution Process Reward Modeling** [[Paper]](https://arxiv.org/abs/2611.37191) | 2026 | Core | Step | Models a reasoning trace as an ordered cooperative game and redistributes terminal correctness payoffs to steps via Aumann-Shapley-style Step Value Integration to train a dual-head PRM from outcome-only data. |
+| **ProCAP: Decomposing Credit Assignment for Long-Horizon Agentic Reinforcement Learning** [[Paper]](https://arxiv.org/abs/2611.37624) | 2026 | Core | Turn | Decomposes turn-level evaluation into Compliance, Adaptation, and Progress using a frozen judge plus programmatic execution checks, then aggregates them into compliance-capped bounded turn credits combined with GRPO. |
+| **Beyond the Rollout Group: Training Language Agents with Credit from Past Decisions (CRISP)** [[Paper]](https://arxiv.org/abs/2612.03272) | 2026 | Core | Turn | Retrieves comparable historical turns across past rollouts (CRISP) and relates past action-outcome pairs to the current choice via a policy-conditioned action kernel to supply signed step-level credit beyond the current group. |
 
 #### Near-Core / CA-Adjacent Optimization
 
 | Paper | Year | Type | Granularity | Why it is relevant |
 |-------|------|------|-------------|--------------------|
 | **Interleaved Reasoning for Large Language Models via Reinforcement Learning** [[Paper]](https://arxiv.org/abs/2505.19640) | 2025 | Near-Core | Step | Uses pure-RL training (PPO, GRPO, REINFORCE++) with rule-based verifiable rewards on intermediate answers across interleaved thinking and answering turns without external tools or length penalties. |
+| **Surprising Success, Repeated Failure: Entropy-Guided Credit Assignment for Exploration in LLM Reasoning (EAPO)** [[Paper]](https://arxiv.org/abs/2609.33781) | 2026 | Near-Core | Token | Couples normalized token entropy with the sign of response advantage (EAPO) to reinforce high-entropy tokens in successful rollouts and penalize low-entropy confident failures while sparing uncertain recovery positions. |
+| **DTCA: Denoising Token Credit Assignment for Reinforcement Learning in Diffusion Language Models** [[Paper]](https://arxiv.org/abs/2610.35201) | 2026 | Near-Core | Token | Extends token-level credit assignment to diffusion language models by scoring committed tokens via prediction-confidence gains on remaining masked positions, POS grouping, and update-induced entropy calibration. |
+| **S3AC: Stabilized, Selective, and Scalable Actor-Critic for LLM Reasoning** [[Paper]](https://arxiv.org/abs/2610.35518) | 2026 | Near-Core | Token | Provides a practical critic-training recipe for long-CoT reasoning across 1.5B-397B models that restores token-specific critic advantages and uses prompt-level value baselines for Difficulty-Aware Prompt Sampling. |
+| **SAEPO: Sparse-Autoencoder-Guided Credit Assignment for Policy Optimization** [[Paper]](https://arxiv.org/abs/2611.29936) | 2026 | Near-Core | Token | Uses pretrained sparse autoencoder (SAE) concept representations to score intermediate reasoning vs. answer tokens and shape token-level advantages as a plug-in module for GRPO and GSPO. |
+| **Token-Level Credit Assignment via In-Context Value Learning** [[Paper]](https://arxiv.org/abs/2611.35388) | 2026 | Near-Core | Token | Conditions a value model in-context on multiple auxiliary rollouts and their rewards so counterfactual futures yield denser, lower-variance per-token advantage estimates for downstream policy fine-tuning. |
+
+#### Evaluation / Benchmark
+
+| Paper | Year | Type | Granularity | Why it is relevant |
+|-------|------|------|-------------|--------------------|
+| **When Fine-Grained Credit Assignment Helps and Hurts: Multimodal Agentic Reinforcement Learning through Video Editing** [[Paper]](https://arxiv.org/abs/2610.35497) | 2026 | Evaluation | Turn/Token | Evaluates outcome-only GRPO, fixed vs. decaying LLM-judge PRMs, and OPSD across 30-60+ turn video-editing horizons, showing decaying PRMs help longest horizons while fixed PRMs trigger reward hacking and OPSD suffers signal dilution. |
+| **To Critic Or Not To Critic** [[Paper]](https://arxiv.org/abs/2611.32013) | 2026 | Evaluation | Token/Trajectory | Compares critic-based PPO and critic-free GRPO across 1,200+ runs in control, math, and long-horizon terminal agents, showing critics win at small batches and longer horizons while GRPO catches up at larger batch and compute budgets. |
 
 ### 2026.09 Additions
 
@@ -375,12 +408,6 @@ Additional related threads kept out of the main method lists: **STARE: Surprisal
     *Muye Huang, Lingling Zhang, Yifei Li, Yaqiang Wu, Jun Liu*
 
     [[Paper]](https://arxiv.org/abs/2601.05688) -- Sub-step granularity PRM for domain-specific (visual) reasoning.
-
-16. **Interleaved Reasoning for Large Language Models via Reinforcement Learning** (2025) `Intermediate Reward` `Step`
-
-    *Roy Xie, David Qiu, Deepak Gopinath, Dong Lin, Yanchao Sun, Chong Wang, Saloni Potdar, Bhuwan Dhingra*
-
-    [[Paper]](https://arxiv.org/abs/2505.19640) -- Pure-RL training (PPO, GRPO, REINFORCE++) assigning rule-based rewards to intermediate answers across interleaved thinking and answering turns without external tools or length penalties.
 
 ---
 
