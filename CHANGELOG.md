@@ -6,6 +6,10 @@ This file records additions and changes to the repository's editorial taxonomy. 
 
 ### Added
 
+- 2026.12 Refresh (28 entries covering Q4 2026 plus PR #5 and PR #6):
+  - Twenty core methods: SPADER (PR #5), PACT, GRAFT, GraphHCA, CRBC, DepGPO, LVRL, ECHO, TPPO, ProAS, MRTPO, Self-Credit, TriGRPO, TACA, AgentOPSD, OPSD4MAS, AnchorCredit, SPRM, ProCAP, and CRISP.
+  - Six near-core methods: Interleaved Reasoning (PR #6), EAPO, DTCA, S3AC, SAEPO, and In-Context Value Learning.
+  - Two empirical evaluation studies: When Fine-Grained Credit Assignment Helps and Hurts, and To Critic Or Not To Critic.
 - A concise `Start Here` introduction to the credit-assignment problem and repository scope.
 - A constraint-driven method decision guide for reasoning, coding, web/GUI, and multi-agent settings.
 - A machine-readable JSON catalog, generated CSV export, and catalog consistency validator.
