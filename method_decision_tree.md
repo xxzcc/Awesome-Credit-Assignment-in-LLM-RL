@@ -2,6 +2,8 @@
 
 This guide maps system constraints to method families. It is not a benchmark ranking: results across papers are rarely directly comparable, and implementation cost can dominate small reported gains.
 
+Before choosing an estimator, check [the six diagnostics](docs/survey.md) and declare the contrast in a [CA-ID Card](templates/ca-id-card.json). Open `docs/index.html` in a local checkout to filter by unit, setting, code status and survey membership.
+
 ## Decision Tree
 
 ```mermaid

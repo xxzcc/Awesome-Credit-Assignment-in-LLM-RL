@@ -1,0 +1,70 @@
+row,id,method,type,setting,granularity,methodology,baseline,evidence,benchmarks,full_text_subset
+1,2410.01679,VinePPO,C,R,Token,MC,P,S,"GSM8K, MATH",yes
+2,2411.08302,RED,C,R,Token,Redistribution,P,L,MATH,yes
+3,2412.02685,T-REG,C,R,Token,Self-generated,P,L,"GSM8K, MATH",yes
+4,2404.12358,From r to Q^*,C,R,Token,Implicit,D,A,Theoretical analysis,yes
+5,2505.23564,SPO,C,R,Segment,MC,G,S,"MATH-500, GSM8K",yes
+6,2505.20417,SCAR,C,R,Segment,Game-theoretic,G,L,MATH,yes
+7,2509.18314,TEMPO,C,R,Token/Seg,Tree-TD,P,L,"MATH, GSM8K",yes
+8,2504.08662,PURE,C,R,Step,Min-form PRM,G,S,"MATH-500, AIME'24",yes
+9,2507.01551,SPRO,C,R,Step,Masked Adv.,G,S,"MATH-500, AMC",yes
+10,2508.02298,CAPO,C,R,Step,LLM-as-Critic,G,S,"MATH-500, AIME'24",yes
+11,2510.08899,ACPO,C,R,Step,Attribution,G,L,MATH,yes
+12,2509.03646,HICRA,C,R,Step,Hierarchy,G,S,"AIME'24, AIME'25",yes
+13,2601.10201,PRL,C,R,Step,Entropy-RL,G,L,"MATH, GSM8K",yes
+14,2601.14209,InT,C,R,Step,Intervention,G,L,MATH,yes
+15,2601.05688,FinePO,C,R,Sub-step,Fine PRM,---,L,Domain-specific (visual),yes
+16,2402.19446,ArCHer,C,A,Turn,TD (hierarchical),T,S,Multi-turn dialogue,yes
+17,2411.03817,StepAgent,C,A,Step,Implicit+IRL,G,L,Tool-use tasks,yes
+18,2405.15821,POAD,C,A,Token/Turn,Action Decomp.,P,S,Interactive tasks,yes
+19,2505.10978,GiGPO,C,A,Step,MC (group),G,S,"ALFWorld, WebShop",yes
+20,2503.15478,SWEET-RL,C,A,Turn,Privileged Critic,D,S,ColBench Backend,yes
+21,2511.08325,AgentPRM,C,A,Step,TD+GAE,O,S,"WebShop, TextCraft",yes
+22,2505.11821,Turn-Level,C,A,Turn,Hybrid,G,L,Web navigation,yes
+23,2512.17008,Turn-PPO,C,A,Turn,Turn-level MDP,G,S,WebShop,yes
+24,2511.20718,SORL,C,A,Turn,Bias-corrected,G,L,Multi-turn search,yes
+25,2509.14480,TARL,C,A,Turn,LLM-Judge,G,S,τ-bench,yes
+26,2603.23550,ITPO,C,A,Turn,Implicit,D,L,Dialogue tasks,yes
+27,2510.14967,IGPO,C,A,Turn,Info-theoretic,G,L,Agentic tasks,yes
+28,2512.04949,CARL,C,A,Step,Entropy-based,G,S,"HotpotQA, 2WikiMQA",yes
+29,2509.19199,iStar,C,A,Step,Implicit DPO,D,L,Trajectory pairs,yes
+30,2508.00344,PilotRL,C,A,Step,Progressive,G,L,Agentic planning,yes
+31,2412.16989,LaRe,C,A,Step,LLM-Critic,G,L,Symbolic + agentic,yes
+32,2603.08754,HCAPO,C,A,Turn,Hindsight,G,S,Agentic tasks,yes
+33,2603.06859,C3,C,A/M,Turn,Counterfactual,G,L,Multi-agent + agentic,yes
+34,2603.21563,CCPO,C,A/M,Turn,Counterfactual,G,L,Agentic tasks,yes
+35,2511.12159,CriticSearch,C,A,Turn,Retrospective Critic,G,S,Multi-hop QA,yes
+36,2505.20732,SPA-RL,E,A,Step,MLP estimator,G,L,Agentic tasks,no
+37,2508.03680,Lightning,E,A,Step,Decoupled Arch.,G,L,Multi-turn agents,no
+38,2504.20073,RAGEN,E,A,Step,Uncertainty,G,S,Benchmark suite,no
+39,2601.03555,SCRIBE,E,A,Step,Skill-prototype,G,L,Agentic tasks,no
+40,2512.07478,PRS,E,A,Step,Progressive,G,S,Progressive tasks,no
+41,2411.00809,AdaptSeg,E,A,Segment,Segmentation,G,L,Agentic tasks,no
+42,2511.13288,M-GRPO,C,M,Multi-Agent,Hierarchical,G,L,Multi-agent tasks,yes
+43,2502.16863,LLM-MCA,E,M,Multi-Agent,LLM-Critic,G,L,Multi-agent eval,no
+44,2504.12961,QLLM,E,M,Multi-Agent,LLM-generated,G,L,Multi-agent tasks,no
+45,2602.08335,SHARP,C,M,Multi-Agent,Shapley,G,S,Multi-agent tasks,yes
+46,2601.23228,MAPPA,C,M,Multi-Agent,Per-action PRM,G,S,"AIME, AMC",yes
+47,2602.08847,Dr. MAS,C,M,Multi-Agent,Agent-wise Adv.,G,S,Math tasks,yes
+48,openreview-RY47Tq0VsV,GVPO,C,A,Step/Turn,Verifier shaping,G,S,AppWorld agents,yes
+49,2605.08013,A^3,C,A,Turn/Action,Structured Adv.,G,S,ShellOps CLI,yes
+50,2605.06200,A^2TGPO,C,A,Turn,IG/Clipping,G,L,Tool agents,yes
+51,2605.05724,AutoResearch,E,A,Trial,Lineage feedback,---,NC,Research agents,no
+52,2605.21768,Memory-R2,C,A,Memory op.,Matched-state groups,---,NC,Memory agents,no
+53,2510.00194,GRPO-λ,C,R,Token/Seq.,λ-return,G,NC,Math reasoning,no
+54,2605.21467,DelTA,C,R,Token,Discriminative weight,G,NC,RLVR reasoning,no
+55,2605.22074,SCRL,C,R,Span,Subproblem curriculum,G,NC,Math reasoning,no
+56,2606.32017,TRIAGE,C,A,Segment/Turn,Role-typed credit,G,NC,Agentic tasks,no
+57,2601.07408,OAR,C,R,Token/Step,Outcome sensitivity,G,NC,Math reasoning,no
+58,2606.29476,CRAFT,C,A,Token/Step,Sibling rollouts,G,NC,Agentic tasks,no
+59,2606.18810,SC-GRPO,C,R,Token,Self-conditioned KL,G,NC,RLVR reasoning,no
+60,2606.04889,GRAIL,C,R,Token,Gradient saliency,G,NC,RLVR reasoning,no
+61,2605.10325,VPR,C,A,Turn,Verifiable process,G,NC,Agentic reasoning,no
+62,2606.12384,APPO,C,A,Decision/Proc.,Procedural branch,G,NC,Agentic tasks,no
+63,2606.26790,OPID,E,A,Token/Skill,Skill distillation,G,NC,Agentic tasks,no
+64,2605.11775,PAPO,E,R,Token/Entropy,Entropy polarity,G,NC,RLVR reasoning,no
+65,2601.04767,AT^2PO,C,A,Turn,Tree advantage,G,NC,Multi-turn agents,no
+66,2605.00425,AEM,C,A,Response/Turn,Entropy modulation,G,NC,Multi-turn agents,no
+67,2605.02178,T^2PO,E,A,Token/Turn,Exploration control,G,NC,Multi-turn agents,no
+68,2605.08061,Rubric-Grounded RL,E,R,Criterion/Step,Judge shaping,G,NC,Reasoning,no
+69,2607.03702,PivoARL,C,A,Turn/Action,Pivotal retry,G,NC,Agentic tasks,no

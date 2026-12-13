@@ -27,8 +27,9 @@ Being an author of the paper is not a conflict, but please disclose it.
 1. Add or revise the curated entry in `README.md`.
 2. Add or revise the corresponding record in `data/papers.json`.
 3. Run `python3 scripts/build_catalog.py` to regenerate `data/papers.csv`.
-4. Run `python3 scripts/build_catalog.py --check`.
-5. Explain the classification decision in the pull request.
+4. Run `python3 scripts/build_explorer.py` and commit the refreshed offline page. Verify with `python3 scripts/build_catalog.py --check`, `python3 scripts/build_explorer.py --check` and `python3 -m unittest discover -s tests`.
+5. Keep the published v3 inventory fixed when adding new papers. Update the live totals in README.md and data/README.md.
+6. Explain the classification decision in the pull request.
 
 One paper per pull request is preferred. A batch is appropriate when it represents one systematic update with consistent review criteria.
 
