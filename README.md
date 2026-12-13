@@ -10,7 +10,7 @@
 
 | What you need | Where to look |
 |---|---|
-| All **106 catalog entries** | [Living catalog](data/README.md) including related work and evaluations. Open `docs/index.html` from a local checkout to search and export results. |
+| All **107 catalog entries** | [Living catalog](data/README.md) including related work and evaluations. Open `docs/index.html` from a local checkout to search and export results. |
 | The **69 papers** in the survey | [Published v3 inventory](data/survey-v3.csv) through July 31, 2026. 56 core methods and 13 adjacent or boundary papers. |
 | Diagnostic evidence | [Six diagnostics and the 42-paper subset](docs/survey.md). The full-text subset is part of the 69. |
 | Team rewards | [Multi-agent methods](#multi-agent-credit-assignment) · [Companion MAS catalog](https://github.com/xxzcc/awesome-llm-mas-rl) |
@@ -138,6 +138,7 @@ Recent additions are newly added to this repository, not necessarily newly publi
 |-------|------|------|-------------|--------------------|
 | **When Fine-Grained Credit Assignment Helps and Hurts: Multimodal Agentic Reinforcement Learning through Video Editing** [[Paper]](https://arxiv.org/abs/2610.35497) | 2026 | Evaluation | Turn/Token | Evaluates outcome-only GRPO, fixed vs. decaying LLM-judge PRMs, and OPSD across 30-60+ turn video-editing horizons, showing decaying PRMs help longest horizons while fixed PRMs trigger reward hacking and OPSD suffers signal dilution. |
 | **To Critic Or Not To Critic** [[Paper]](https://arxiv.org/abs/2611.32013) | 2026 | Evaluation | Token/Trajectory | Compares critic-based PPO and critic-free GRPO across 1,200+ runs in control, math, and long-horizon terminal agents, showing critics win at small batches and longer horizons while GRPO catches up at larger batch and compute budgets. |
+| **Probe with Participation Trophies: Random-Reward RL as a Probe of LLM Capability** [[Paper]](https://arxiv.org/abs/2610.01066) [[Code]](https://github.com/mynotwo/rl-random-prob) | 2026 | Evaluation | Trajectory | Studies why RLVR with purely random or spurious rewards still improves LLM reasoning performance, proposing random-reward RL as a diagnostic probe separating genuine reward-driven credit assignment from pre-existing capability elicitation. |
 
 ### 2026.09 Additions
 
