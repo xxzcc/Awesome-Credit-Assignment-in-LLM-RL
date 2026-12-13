@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_version": "2026.12",
-  "entry_count": 106,
+  "entry_count": 107,
   "notes": "The editorial catalog evolves separately from the published inventory in survey-v3.csv. Check code_status for verification.",
   "papers": [
     {
@@ -2017,6 +2017,25 @@
       "venue": "",
       "publication_status": "arxiv_record",
       "description": "AutoResearch traces feedback through a lineage of training trials. The relevant decision unit is a trial."
+    },
+    {
+      "id": "2610.01066",
+      "title": "Probe with Participation Trophies: Random-Reward RL as a Probe of LLM Capability",
+      "year": 2026,
+      "collection": "recent_addition",
+      "update_batch": "2026.12",
+      "scope": "Evaluation",
+      "setting": "Reasoning RL",
+      "category": "Evaluation / Benchmark",
+      "granularity": "Trajectory",
+      "methodology": "Random-reward RL diagnostic probe",
+      "paper_url": "https://arxiv.org/abs/2610.01066",
+      "source": "arXiv",
+      "code_url": "https://github.com/mynotwo/rl-random-prob",
+      "code_status": "official",
+      "venue": "",
+      "publication_status": "arxiv_record",
+      "description": "Studies why RLVR with purely random or spurious rewards still improves LLM reasoning performance, proposing random-reward RL as a diagnostic probe separating genuine reward-driven credit assignment from pre-existing capability elicitation."
     }
   ]
 }
