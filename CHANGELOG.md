@@ -6,6 +6,9 @@ This file records additions and changes to the repository's editorial taxonomy. 
 
 ### Added
 
+- Published v3 inventory crosswalk, diagnostic guide, CA-ID Card, offline explorer and two backfills (Memory-R2 and AutoResearch).
+- Corrected six multi-agent categories, refreshed C3 and CCPO against pinned versions and corrected the GSM8K split.
+
 - 2026.12 Refresh (28 entries covering Q4 2026 plus PR #5 and PR #6):
   - Twenty core methods: SPADER (PR #5), PACT, GRAFT, GraphHCA, CRBC, DepGPO, LVRL, ECHO, TPPO, ProAS, MRTPO, Self-Credit, TriGRPO, TACA, AgentOPSD, OPSD4MAS, AnchorCredit, SPRM, ProCAP, and CRISP.
   - Six near-core methods: Interleaved Reasoning (PR #6), EAPO, DTCA, S3AC, SAEPO, and In-Context Value Learning.

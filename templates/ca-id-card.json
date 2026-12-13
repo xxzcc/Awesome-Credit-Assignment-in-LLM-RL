@@ -1,0 +1,39 @@
+{
+  "claim": "",
+  "paper_url": "",
+  "unit_and_estimand": {
+    "unit": "",
+    "reference_distribution": "",
+    "target_contrast": "",
+    "sensitivity_to_unit_and_reference": ""
+  },
+  "effective_state": {
+    "contents": "",
+    "observed_matched_restored_or_latent": "",
+    "checkpoint_or_sufficiency_evidence": ""
+  },
+  "intervention_provenance": {
+    "replay_mode": "",
+    "restored_components": [],
+    "comparison_to_checkpoint": "",
+    "replica_noise_floor": null
+  },
+  "downstream_protocol": {
+    "continuation_policy": "",
+    "horizon": null,
+    "reward_or_verifier": "",
+    "noise_coupling": "",
+    "sensitivity_test": ""
+  },
+  "support_and_uncertainty": {
+    "action_overlap": "",
+    "repetitions": null,
+    "interval_or_power_target": "",
+    "falsification_criterion": ""
+  },
+  "optimization_interface": {
+    "entry_point": "",
+    "matched_budget_ablation": "",
+    "evidence_location": ""
+  }
+}

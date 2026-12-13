@@ -1,18 +1,8 @@
 name: Validate catalog
-
-"on":
+on:
   pull_request:
-    paths:
-      - README.md
-      - data/**
-      - scripts/build_catalog.py
   push:
-    branches:
-      - main
-    paths:
-      - README.md
-      - data/**
-      - scripts/build_catalog.py
+    branches: [main]
 
 permissions:
   contents: read
@@ -21,7 +11,9 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
-      - name: Validate machine-readable catalog
-        run: python3 scripts/build_catalog.py --check
+      - uses: actions/checkout@v7
+      - name: Verify generated artifacts and regression tests
+        run: |
+          python3 scripts/build_catalog.py --check
+          python3 scripts/build_explorer.py --check
+          python3 -m unittest discover -s tests

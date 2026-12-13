@@ -4,23 +4,20 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/xxzcc/Awesome-Credit-Assignment-in-LLM-RL/pulls)
 
-Long-horizon LLM reasoning and agents often learn from sparse outcome rewards. **Which token, step, turn, action, or agent deserves the credit?**
+**Which token, tool call, memory operation or agent changed the outcome?** Explore credit assignment in reasoning, interactive agents and multi-agent RL.
 
-**47-method survey taxonomy** | **57 newer entries** | **16 benchmarks** | **Regularly updated**
+[Latest additions](#202612-refresh) · [Start here](START_HERE.md) · [Choose a method](method_decision_tree.md) · [Browse offline](docs/index.html) · [CSV](data/papers.csv) · [JSON](data/papers.json) · [CA-ID Card](templates/ca-id-card.json)
 
-[Start Here: 3-Minute Guide](START_HERE.md) | [Method Decision Guide](method_decision_tree.md) | [Machine-Readable Catalog](data/README.md) | [2026.12 Update](#202612-refresh)
+| What you need | Where to look |
+|---|---|
+| All **106 catalog entries** | [Living catalog](data/README.md) including related work and evaluations. Open `docs/index.html` from a local checkout to search and export results. |
+| The **69 papers** in the survey | [Published v3 inventory](data/survey-v3.csv) through July 31, 2026. 56 core methods and 13 adjacent or boundary papers. |
+| Diagnostic evidence | [Six diagnostics and the 42-paper subset](docs/survey.md). The full-text subset is part of the 69. |
+| Team rewards | [Multi-agent methods](#multi-agent-credit-assignment) · [Companion MAS catalog](https://github.com/xxzcc/awesome-llm-mas-rl) |
 
-A curated research map of **credit assignment in reinforcement learning for large language models**, organized by granularity and methodology across reasoning, agentic, and multi-agent settings.
+[**From Reasoning to Agentic: Credit Assignment in Reinforcement Learning for Large Language Models**](https://arxiv.org/abs/2604.09459v3) · Chenchen Zhang
 
-This repository accompanies our survey paper:
-
-> **From Reasoning to Agentic: Credit Assignment in Reinforcement Learning for Large Language Models**
->
-> Chenchen Zhang
->
-> [[Paper]](https://arxiv.org/abs/2604.09459)
-
-The original survey snapshot covers **47 credit-assignment methods** (41 core, 6 adjacent enablers) published between 2024 and early 2026. The living catalog adds **57 newer entries and related resources** beyond that snapshot.
+The 47 numbered entries and the historical figures below preserve the original reading order. The v3 inventory has its own row numbers and labels. Join the two by paper ID. The living catalog includes the v3 corpus, so the counts overlap.
 
 ---
 
@@ -52,6 +49,8 @@ The original survey snapshot covers **47 credit-assignment methods** (41 core, 6
 
 ## Overview
 
+The figures show the original taxonomy. For current titles and the v3 classification, use the [inventory guide](docs/survey.md).
+
 <p align="center">
   <img src="assets/taxonomy.png" width="90%" alt="Taxonomy Grid">
 </p>
@@ -75,7 +74,7 @@ Recent agentic-RL papers increasingly move beyond generic trajectory-level rewar
 
 ## Updates
 
-- **[2026.12] Latest:** Added 28 curated entries across Q4 2026 (including PR #5 SPADER and PR #6 Interleaved Reasoning) covering graph-based step credit, axiomatic critic alignment, multi-reward token routing, responsibility-aware tool credit, multi-agent OPSD, and critic vs. critic-free empirical studies.
+- **[2026.12]** Added Memory-R2 and AutoResearch to complete v3 coverage. The earlier 28-entry refresh included SPADER (PR #5), Interleaved Reasoning (PR #6), graph-based credit, tool credit and critic comparisons.
 - **[2026.09]** Added DRACO as a core Agentic RL method for rubric-attributed step-level credit assignment.
 - **[2026.08]** Backfilled $\Delta$Belief-RL as a core turn-level method for intrinsic belief-change credit assignment.
 - **[2026.07]** Added the grouped paper refresh, method decision guide, machine-readable catalog, release notes, and contribution workflow.
@@ -89,6 +88,13 @@ Recent agentic-RL papers increasingly move beyond generic trajectory-level rewar
 Recent additions are newly added to this repository, not necessarily newly published papers. We mark papers as **core** when the method directly changes how sparse outcome signal is assigned to tokens, turns, actions, or agents. Some core papers are backfilled; non-core entries are listed as **near-core**, **related signals**, or **evaluation** resources.
 
 ### 2026.12 Refresh
+
+#### Survey v3 backfill
+
+| Paper | Year | Type | Granularity | Why it is relevant |
+|---|---|---|---|---|
+| **Memory-R2: Fair Credit Assignment for Long-Horizon Memory-Augmented LLM Agents** [[Paper]](https://arxiv.org/abs/2605.21768v1) | 2026 | Core | Memory operation | Memory-R2 compares rerollouts from matched memory states to credit individual memory operations. |
+| **Auto Research with Specialist Agents Develops Effective and Non-Trivial Training Recipes** [[Paper]](https://arxiv.org/abs/2605.05724v1) | 2026 | Adjacent | Trial | AutoResearch traces feedback through a lineage of training trials. The relevant decision unit is a trial. |
 
 #### Core Methods
 
@@ -319,7 +325,7 @@ Additional related threads kept out of the main method lists: **STARE: Surprisal
 
    *Amirhossein Kazemnejad, Milad Aghajohari, Eva Portelance, Alessandro Sordoni, Siva Reddy, Aaron Courville, Nicolas Le Roux*
 
-   [[Paper]](https://arxiv.org/abs/2410.01679) -- Replaces learned value network with unbiased MC value estimates at each token position via "vine" rollouts.
+   [[Paper]](https://arxiv.org/abs/2410.01679) [[Code]](https://github.com/McGill-NLP/VinePPO) -- Replaces learned value network with unbiased MC value estimates at each token position via "vine" rollouts.
 
 2. **RED: Unleashing Token-Level Rewards from Holistic Feedback via Reward Redistribution** (2024) `Redistribution` `Token`
 
@@ -465,17 +471,17 @@ Additional related threads kept out of the main method lists: **STARE: Surprisal
 
     [[Paper]](https://arxiv.org/abs/2603.08754) -- Retrospective LLM critic with counterfactual continuation analysis.
 
-24. **C3: Contextual Counterfactual Credit Assignment for Multi-Agent Reinforcement Learning in LLM Collaboration** (2026) `Counterfactual` `Turn`
+24. **The Trace Is the State: Exact Credit Assignment for LLM Agent Teams** (2026) `Counterfactual` `Message`
 
-    *Yanjun Chen, Yirong Sun, Hanlin Wang, Xinming Zhang, Xiaoyu Shen, Wenjie Li, Wei Zhang*
+    *Yanjun Chen, Yirong Sun, Hanlin Wang, Jinghan Wang, Xinming Zhang, Xiaoyu Shen, Wenjie Li, Wei Zhang*
 
-    [[Paper]](https://arxiv.org/abs/2603.06859) -- Leave-one-out counterfactual credit; extends to multi-agent settings.
+    [[Paper]](https://arxiv.org/abs/2603.06859v4) -- C3 replaces one message in a shared trace and reruns downstream decisions to estimate its contribution to the terminal reward.
 
-25. **CCPO: Counterfactual Credit Policy Optimization for Multi-Agent Collaboration** (2026) `Counterfactual` `Turn`
+25. **Counterfactual Credit Policy Optimization for Multi-Agent Collaboration** (2026) `Counterfactual` `Agent/Role`
 
-    *Zhongyi Li, Wan Tian, Yikun Ban, Jinju Chen, Huiming Zhang, Yang Liu, Fuzhen Zhuang*
+    *Zhongyi Li, Wan Tian, Jinju Chen, Huiming Zhang, Yang Liu, Yikun Ban, Fuzhen Zhuang*
 
-    [[Paper]](https://arxiv.org/abs/2603.21563) -- Structural causal model for trajectories; average treatment effect as credit.
+    [[Paper]](https://arxiv.org/abs/2603.21563v5) [[Code]](https://github.com/bhai114/ccpo) -- CCPO compares the team outcome with a rerun that removes an agent. SEPO uses verifier-anchored self and peer evaluations for role-specific credit.
 
 26. **CriticSearch: Fine-Grained Credit Assignment for Search Agents via a Retrospective Critic** (2025) `Retrospective Critic` `Turn`
 
@@ -489,7 +495,7 @@ Additional related threads kept out of the main method lists: **STARE: Surprisal
 
     *Lang Feng, Zhenghai Xue, Tingcong Liu, Bo An*
 
-    [[Paper]](https://arxiv.org/abs/2505.10978) -- Two-level advantage: outer trajectory group + inner anchor state group; critic-free.
+    [[Paper]](https://arxiv.org/abs/2505.10978) [[Code]](https://github.com/langfengQ/verl-agent) -- Two-level advantage: outer trajectory group + inner anchor state group; critic-free.
 
 28. **POAD: Reinforcing Language Agents via Policy Optimization with Action Decomposition** (2024) `Action Decomposition` `Token/Turn`
 
@@ -503,7 +509,7 @@ Additional related threads kept out of the main method lists: **STARE: Surprisal
 
     *Yifei Zhou, Andrea Zanette, Jiayi Pan, Sergey Levine, Aviral Kumar*
 
-    [[Paper]](https://arxiv.org/abs/2402.19446) -- Pioneering hierarchical CA: off-policy turn-level critic + on-policy token-level actor.
+    [[Paper]](https://arxiv.org/abs/2402.19446) [[Code]](https://github.com/YifeiZhou02/ArCHer) -- Pioneering hierarchical CA: off-policy turn-level critic + on-policy token-level actor.
 
 30. **PilotRL: Global Planning-Guided Progressive Reinforcement Learning** (2025) `Progressive` `Step`
 
@@ -545,13 +551,13 @@ Additional related threads kept out of the main method lists: **STARE: Surprisal
 
     *Xufang Luo, Yuge Zhang, Zhiyuan He, Zilong Wang, Siyun Zhao, Dongsheng Li, Luna K. Qiu, Yuqing Yang*
 
-    [[Paper]](https://arxiv.org/abs/2508.03680) -- Microsoft Research. Decoupled training architecture for RL-based LLM agent training.
+    [[Paper]](https://arxiv.org/abs/2508.03680) [[Code]](https://github.com/microsoft/agent-lightning) -- Microsoft Research. Decoupled training architecture for RL-based LLM agent training.
 
 36. **RAGEN: Understanding Self-Evolution in LLM Agents via Multi-Turn Reinforcement Learning** (2025) `Uncertainty` `Step`
 
     *Zihan Wang, Kangrui Wang, Qineng Wang, Pingyue Zhang, Linjie Li, Zhengyuan Yang, et al.*
 
-    [[Paper]](https://arxiv.org/abs/2504.20073) -- StarPO framework; identifies "echo trap" failure mode; open-source benchmark.
+    [[Paper]](https://arxiv.org/abs/2504.20073) [[Code]](https://github.com/RAGEN-AI/RAGEN) -- StarPO framework; identifies "echo trap" failure mode; open-source benchmark.
 
 37. **SPA-RL: Reinforcing LLM Agents via Stepwise Progress Attribution** (2025) `MLP estimator` `Step`
 
@@ -587,6 +593,8 @@ Additional related threads kept out of the main method lists: **STARE: Surprisal
 
 ## Multi-Agent Credit Assignment
 
+Also see [C3 and CCPO](#hindsight--counterfactual-methods) for message and agent interventions.
+
 42. **M-GRPO: Multi-Agent Deep Research: Training Multi-Agent Systems with M-GRPO** (2025) `Hierarchical` `Multi-Agent`
 
     *Haoyang Hong, Jiajun Yin, Yuan Wang, Jingnan Liu, et al.*
@@ -621,7 +629,7 @@ Additional related threads kept out of the main method lists: **STARE: Surprisal
 
     *Lang Feng, Longtao Zheng, Shuo He, Fuxiang Zhang, Bo An*
 
-    [[Paper]](https://arxiv.org/abs/2602.08847) -- Agent-wise advantage normalization to stabilize multi-agent GRPO; +5.6% avg@16.
+    [[Paper]](https://arxiv.org/abs/2602.08847) [[Code]](https://github.com/langfengQ/DrMAS) -- Agent-wise advantage normalization to stabilize multi-agent GRPO; +5.6% avg@16.
 
 ---
 
@@ -631,7 +639,7 @@ Additional related threads kept out of the main method lists: **STARE: Surprisal
 
 | Benchmark | Domain | Scale | Verifiable |
 |-----------|--------|-------|------------|
-| GSM8K | Grade-school math | 8.5K test | Yes |
+| GSM8K | Grade-school math | [7,473 train / 1,319 test](https://github.com/openai/grade-school-math/tree/master/grade_school_math/data) | Yes |
 | MATH | Competition math | 5K, 5 levels | Yes |
 | MATH-500 | MATH subset | 500 | Yes |
 | AIME'24/'25 | Competition math | 30 problems | Yes |
