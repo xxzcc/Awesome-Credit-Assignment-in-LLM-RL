@@ -20,5 +20,6 @@ Explain the setting, scope, granularity, methodology, and the signal assigned to
 - [ ] I updated both `README.md` and `data/papers.json` when paper metadata changed.
 - [ ] I regenerated `data/papers.csv` with `python3 scripts/build_catalog.py`.
 - [ ] `python3 scripts/build_catalog.py --check` passes.
+- [ ] I refreshed the offline catalog with `python3 scripts/build_explorer.py` and checked the totals.
 - [ ] I personally reviewed the entry and its classification.
 - [ ] I disclosed authorship or other relevant conflicts.
