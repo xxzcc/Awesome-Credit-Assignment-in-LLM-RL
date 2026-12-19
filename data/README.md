@@ -6,7 +6,7 @@ This directory contains the structured catalog behind the curated method list.
 - [`papers.csv`](papers.csv) is generated for spreadsheets and data analysis.
 - The main [`README.md`](../README.md) remains the editorial view, with longer explanations and grouping.
 
-The catalog currently contains 106 entries, including 47 original entries and 59 later additions or related resources. The [v3 inventory](survey-v3.csv) is a separate, overlapping selection of 69 papers. See the [field guide](../docs/survey.md).
+The catalog currently contains 107 entries, including 47 original entries and 60 later additions or related resources. The [v3 inventory](survey-v3.csv) is a separate, overlapping selection of 69 papers. See the [field guide](../docs/survey.md).
 
 ## Schema
 

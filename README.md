@@ -10,7 +10,7 @@
 
 | What you need | Where to look |
 |---|---|
-| All **106 catalog entries** | [Living catalog](data/README.md) including related work and evaluations. Open `docs/index.html` from a local checkout to search and export results. |
+| All **107 catalog entries** | [Living catalog](data/README.md) including related work and evaluations. Open `docs/index.html` from a local checkout to search and export results. |
 | The **69 papers** in the survey | [Published v3 inventory](data/survey-v3.csv) through July 31, 2026. 56 core methods and 13 adjacent or boundary papers. |
 | Diagnostic evidence | [Six diagnostics and the 42-paper subset](docs/survey.md). The full-text subset is part of the 69. |
 | Team rewards | [Multi-agent methods](#multi-agent-credit-assignment) · [Companion MAS catalog](https://github.com/xxzcc/awesome-llm-mas-rl) |
@@ -131,6 +131,12 @@ Recent additions are newly added to this repository, not necessarily newly publi
 | **S3AC: Stabilized, Selective, and Scalable Actor-Critic for LLM Reasoning** [[Paper]](https://arxiv.org/abs/2610.35518) | 2026 | Near-Core | Token | Provides a practical critic-training recipe for long-CoT reasoning across 1.5B-397B models that restores token-specific critic advantages and uses prompt-level value baselines for Difficulty-Aware Prompt Sampling. |
 | **SAEPO: Sparse-Autoencoder-Guided Credit Assignment for Policy Optimization** [[Paper]](https://arxiv.org/abs/2611.29936) | 2026 | Near-Core | Token | Uses pretrained sparse autoencoder (SAE) concept representations to score intermediate reasoning vs. answer tokens and shape token-level advantages as a plug-in module for GRPO and GSPO. |
 | **Token-Level Credit Assignment via In-Context Value Learning** [[Paper]](https://arxiv.org/abs/2611.35388) | 2026 | Near-Core | Token | Conditions a value model in-context on multiple auxiliary rollouts and their rewards so counterfactual futures yield denser, lower-variance per-token advantage estimates for downstream policy fine-tuning. |
+
+#### Related Signals
+
+| Paper | Year | Type | Granularity | Why it is relevant |
+|-------|------|------|-------------|--------------------|
+| **Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preference Optimization (LongMab-PO)** [[Paper]](https://aclanthology.org/2026.acl-long.161/) [[Code]](https://github.com/NEUIR/LongMab-PO) | 2026 | Related Signal | Chunk | Models long-context document chunks as multi-armed bandit arms and updates chunk-level expected reward scores via UCB from response reward feedback to attribute evidence utility and construct diverse DPO preference pairs. |
 
 #### Evaluation / Benchmark
 

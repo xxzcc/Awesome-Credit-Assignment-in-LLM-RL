@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_version": "2026.12",
-  "entry_count": 106,
+  "entry_count": 107,
   "notes": "The editorial catalog evolves separately from the published inventory in survey-v3.csv. Check code_status for verification.",
   "papers": [
     {
@@ -2017,6 +2017,25 @@
       "venue": "",
       "publication_status": "arxiv_record",
       "description": "AutoResearch traces feedback through a lineage of training trials. The relevant decision unit is a trial."
+    },
+    {
+      "id": "2508.13993",
+      "title": "Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preference Optimization",
+      "year": 2026,
+      "collection": "recent_addition",
+      "update_batch": "2026.12",
+      "scope": "Related Signal",
+      "setting": "Related / Non-policy RL",
+      "category": "Related Signals",
+      "granularity": "Chunk",
+      "methodology": "Multi-armed bandit (UCB) chunk reward attribution for DPO preference sampling",
+      "paper_url": "https://aclanthology.org/2026.acl-long.161/",
+      "source": "ACL Anthology",
+      "code_url": "https://github.com/NEUIR/LongMab-PO",
+      "code_status": "official",
+      "venue": "ACL 2026 (Oral)",
+      "publication_status": "venue_listed",
+      "description": "Models long-context document chunks as multi-armed bandit arms and updates chunk-level expected reward scores via UCB from response reward feedback to attribute evidence utility and construct diverse DPO preference pairs."
     }
   ]
 }
