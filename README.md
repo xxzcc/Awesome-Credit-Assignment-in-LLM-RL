@@ -269,33 +269,39 @@ Additional related threads kept out of the main method lists: **STARE: Surprisal
 
    [[Paper]](https://arxiv.org/abs/1806.07857) -- Decomposes episodic return into per-step contributions.
 
+9. **Mastering Complex Control in MOBA Games with Deep Reinforcement Learning** (AAAI 2020)
+
+   *Deheng Ye, Zhao Liu, Mingfei Sun, Bei Shi, et al.*
+
+   [[Paper]](https://arxiv.org/abs/1912.09729) -- Dual-Clip PPO: adds a lower clipping bound on negative-advantage updates to bound off-policy importance-ratio variance.
+
 ### RL Algorithms for LLMs
 
-9. **Training language models to follow instructions with human feedback** (NeurIPS 2022)
+10. **Training language models to follow instructions with human feedback** (NeurIPS 2022)
 
    *Long Ouyang, Jeffrey Wu, Xu Jiang, et al.*
 
    [[Paper]](https://arxiv.org/abs/2203.02155) -- InstructGPT / RLHF: established the paradigm of PPO-based LLM alignment.
 
-10. **DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models** (2024)
+11. **DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models** (2024)
 
     *Zhihong Shao, Peiyi Wang, Qihao Zhu, et al.*
 
     [[Paper]](https://arxiv.org/abs/2402.03300) -- Introduces GRPO: group relative policy optimization, episode-level credit.
 
-11. **DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning** (2025)
+12. **DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning** (2025)
 
     *DeepSeek-AI*
 
     [[Paper]](https://arxiv.org/abs/2501.12948) -- Demonstrates GRPO with binary rewards can elicit sophisticated chain-of-thought reasoning.
 
-12. **Toolformer: Language Models Can Teach Themselves to Use Tools** (NeurIPS 2024)
+13. **Toolformer: Language Models Can Teach Themselves to Use Tools** (NeurIPS 2024)
 
     *Timo Schick, Jane Dwivedi-Yu, et al.*
 
     [[Paper]](https://arxiv.org/abs/2302.04761) -- Foundational work on tool-using LLMs.
 
-13. **WebArena: A Realistic Web Environment for Building Autonomous Agents** (ICLR 2024)
+14. **WebArena: A Realistic Web Environment for Building Autonomous Agents** (ICLR 2024)
 
     *Shuyan Zhou, Frank F. Xu, Hao Zhu, et al.*
 
@@ -303,13 +309,13 @@ Additional related threads kept out of the main method lists: **STARE: Surprisal
 
 ### PRM Foundations
 
-14. **Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations** (ACL 2024)
+15. **Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations** (ACL 2024)
 
     *Peiyi Wang, Lei Li, Zhihong Shao, et al.*
 
     [[Paper]](https://arxiv.org/abs/2312.08935) -- Pioneered automatic step-level labeling via MC sampling.
 
-15. **Improve Mathematical Reasoning in Language Models by Automated Process Supervision** (OmegaPRM, 2024)
+16. **Improve Mathematical Reasoning in Language Models by Automated Process Supervision** (OmegaPRM, 2024)
 
     *Liangchen Luo, Yinxiao Xu, Anirudh Sahoo, et al.*
 
